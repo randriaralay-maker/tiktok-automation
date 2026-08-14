@@ -1,0 +1,39 @@
+name: Publier sur TikTok
+
+on:
+  schedule:
+    # 19h30 Paris = 17h30 UTC en été (CEST), 18h30 UTC en hiver.
+    # GitHub Actions ignore les fuseaux horaires : ajuste ce cron si besoin.
+    - cron: "30 17 * * *"
+  workflow_dispatch: {}   # permet de le lancer manuellement depuis l'onglet Actions
+
+permissions:
+  contents: write   # nécessaire pour déplacer les vidéos postées et commit le résultat
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Publier la prochaine vidéo de chaque compte
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN__LIONA2514: ${{ secrets.TIKTOK_REFRESH_TOKEN__LIONA2514 }}
+          TIKTOK_REFRESH_TOKEN__ANIMEENVRAI: ${{ secrets.TIKTOK_REFRESH_TOKEN__ANIMEENVRAI }}
+        run: python scripts/post_to_tiktok.py
+
+      - name: Commit des vidéos marquées comme publiées
+        run: |
+          git config user.name "tiktok-bot"
+          git config user.email "tiktok-bot@users.noreply.github.com"
+          git add content-queue
+          git diff --cached --quiet || git commit -m "Vidéo(s) publiée(s) automatiquement"
+          git push

@@ -1,0 +1,20 @@
+{
+  "accounts": [
+    {
+      "slug": "liona2514",
+      "tiktok_handle": "@liona2514",
+      "refresh_token_env": "TIKTOK_REFRESH_TOKEN__LIONA2514",
+      "privacy_level": "PUBLIC_TO_EVERYONE",
+      "is_aigc": false,
+      "is_branded_content": true
+    },
+    {
+      "slug": "animeenvrai",
+      "tiktok_handle": "@animeenvrai",
+      "refresh_token_env": "TIKTOK_REFRESH_TOKEN__ANIMEENVRAI",
+      "privacy_level": "PUBLIC_TO_EVERYONE",
+      "is_aigc": true,
+      "is_branded_content": false
+    }
+  ]
+}
